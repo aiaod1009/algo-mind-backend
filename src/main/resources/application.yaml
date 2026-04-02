@@ -1,0 +1,28 @@
+server:
+  port: 3000
+  servlet:
+    context-path: /api
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/algo_challenge?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: '#Skkll11mccom'
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  jackson:
+    date-format: yyyy-MM-dd'T'HH:mm:ss.SSS'Z'
+    time-zone: Asia/Shanghai
+
+doubao:
+  api:
+    key: 40d60324-a9dd-4505-b1c6-1ef4d0d63556
+    url: https://ark.cn-beijing.volces.com/api/v3/chat/completions
+    model: doubao-seed-1-8-251228
