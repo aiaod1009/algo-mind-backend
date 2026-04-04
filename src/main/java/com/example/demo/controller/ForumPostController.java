@@ -1,5 +1,5 @@
 package com.example.demo.controller;
-import com.example.demo.util.TimeUtils;
+
 import com.example.demo.Result;
 import com.example.demo.entity.ForumPost;
 import com.example.demo.repository.ForumPostRepository;
@@ -66,20 +66,20 @@ public class ForumPostController {
      * 请求体：ForumPost（author/authorLevel/avatar/topic/content/quote/tag）
      * 响应data：创建后的ForumPost
      */
-    /**
-     * 5.8 发布帖子
-     * POST /api/forum-posts
-     * 请求体：ForumPost（含createdAtTimestamp毫秒时间戳）
-     */
     @PostMapping("/forum-posts")
     public Result<ForumPost> publishPost(@RequestBody ForumPost forumPost) {
         // 补全默认值
-        if (forumPost.getLikes() == null) forumPost.setLikes(0);
-        if (forumPost.getComments() == null) forumPost.setComments(0);
+        if (forumPost.getLikes() == null) {
+            forumPost.setLikes(0);
+        }
+        if (forumPost.getComments() == null) {
+            forumPost.setComments(0);
+        }
+        if (forumPost.getCreatedAt() == null) {
+            forumPost.setCreatedAt(java.time.OffsetDateTime.now());
+        }
 
-        // 转换前端传的时间戳 → OffsetDateTime
-        forumPost.setCreatedAt(TimeUtils.timestampToOffsetDateTime(forumPost.getCreatedAtTimestamp()));
-
+        // 保存并返回创建后的帖子
         ForumPost savedPost = forumPostRepository.save(forumPost);
         return Result.success(savedPost);
     }

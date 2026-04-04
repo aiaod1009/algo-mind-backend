@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
 import java.util.NoSuchElementException;
 
 /**
@@ -40,23 +41,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 时间戳格式错误（非数字/非法毫秒数）
-     */
-    @ExceptionHandler(NumberFormatException.class)
-    public Result<Void> handleNumberFormatException(NumberFormatException e) {
-        return Result.fail(40001, "时间戳格式错误：必须传入合法的毫秒数（正整数）");
-    }
-
-    /**
-     * 时间参数缺失/空指针异常
-     */
-    @ExceptionHandler(NullPointerException.class)
-    public Result<Void> handleNPE(NullPointerException e) {
-        return Result.fail(40001, "时间参数缺失：请传入合法的毫秒时间戳");
-    }
-
-    /**
-     * 通用运行时异常（必须放在最后）
+     * 通用运行时异常
      */
     @ExceptionHandler(RuntimeException.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)

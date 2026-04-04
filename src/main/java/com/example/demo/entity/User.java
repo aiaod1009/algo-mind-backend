@@ -6,11 +6,12 @@ import java.time.OffsetDateTime;
 
 @Data
 @Entity
-@Table(name = "user")
+@Table(name = "t_user")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String name;
     private String email;
     private String password;
@@ -20,14 +21,16 @@ public class User {
     private String avatar;
     private String targetTrack;
     private Integer weeklyGoal;
-
-    // 数据库存储的时间字段
     private OffsetDateTime createdAt;
     private OffsetDateTime updatedAt;
 
-    // 【新增】接收前端传的毫秒时间戳（不映射数据库）
-    @Transient
-    private Long createdAtTimestamp;
-    @Transient
-    private Long updatedAtTimestamp;
+    private String statusEmoji;
+    private String statusMood;
+    private Boolean isBusy;
+    private String busyAutoReply;
+    private OffsetDateTime busyEndTime;
+
+    // 社交链接
+    private String github;
+    private String website;
 }
